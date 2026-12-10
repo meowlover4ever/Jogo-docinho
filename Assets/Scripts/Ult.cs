@@ -7,8 +7,7 @@ public class UltPlayer : MonoBehaviour
     public int _eliminacoesNecessarias = 50;
     public float _duracao = 8f;
     public float _multiplicadorVelocidade = 1.5f;
-    public string _triggerInicio = "UltInicio";
-    public string _triggerFim = "UltFim";
+    public string _parametroTransformado = "Transformado";
 
     public int _eliminacoes = 0;
     public bool _ultLiberada = false;
@@ -23,6 +22,8 @@ public class UltPlayer : MonoBehaviour
         _status = GetComponent<StatusPersonagem>();
         _sistemaNivel = GetComponent<SistemaNivel>();
         _animator = GetComponent<Animator>();
+
+        if (_animator == null) Debug.LogError("UltPlayer: o Player não tem Animator.");
     }
 
     void Update()
@@ -54,13 +55,13 @@ public class UltPlayer : MonoBehaviour
 
         float _velocidadeOriginal = _status._velocidade;
 
-        _animator.SetTrigger(_triggerInicio);
+        if (_animator != null) _animator.SetBool(_parametroTransformado, true);
         _status._velocidade = _velocidadeOriginal * _multiplicadorVelocidade;
         _status._iframe = true;
 
         yield return new WaitForSeconds(_duracao);
 
-        _animator.SetTrigger(_triggerFim);
+        if (_animator != null) _animator.SetBool(_parametroTransformado, false);
         _status._velocidade = _velocidadeOriginal;
         _status._iframe = false;
         _ultAtiva = false;
